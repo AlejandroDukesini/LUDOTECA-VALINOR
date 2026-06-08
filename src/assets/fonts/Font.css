@@ -1,0 +1,29 @@
+
+/*Nav*/
+.sentient-extralightitalic{
+  font-family:'Sentient-ExtralightItalic', serif;
+  font-weight: 200;
+  font-style: italic;
+  font-size: 1rem;
+}
+/*Cuerpo*/
+.gambetta-regular{
+  font-family:'Gambetta-regular', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1rem;
+}
+/*Título*/
+.zodiak-italic{
+  font-family:'Zodiak-Italic', serif;
+  font-weight: 100;
+  font-style: italic;
+  font-size: 3rem;
+}
+/*Subtitulo*/
+.stardom-regular{
+  font-family:'Stardom-regular', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1rem;
+}

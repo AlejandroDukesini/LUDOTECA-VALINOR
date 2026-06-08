@@ -1,0 +1,32 @@
+/**
+* @license
+*
+* Font Family: Sentient
+* Designed by: Noopur Choksi
+* URL: https://www.fontshare.com/fonts/sentient
+* © 2026 Indian Type Foundry
+*
+* Sentient Extralight 
+* Sentient ExtralightItalic 
+* Sentient Light 
+* Sentient LightItalic 
+* Sentient Regular 
+* Sentient Italic 
+* Sentient Medium 
+* Sentient MediumItalic 
+* Sentient Bold 
+* Sentient BoldItalic 
+* Sentient Variable (Variable font)
+* Sentient VariableItalic (Variable font)
+
+*
+*/
+@font-face {
+  font-family: 'Sentient-ExtralightItalic';
+  src: url('/src/assets/fonts/Sentient/Sentient-ExtralightItalic.woff2') format('woff2'),
+       url('/src/assets/fonts/Sentient/Sentient-ExtralightItalic.woff') format('woff'),
+       url('/src/assets/fonts/Sentient/Sentient-ExtralightItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-display: swap;
+  font-style: italic;
+}

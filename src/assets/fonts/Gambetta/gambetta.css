@@ -1,0 +1,32 @@
+/**
+* @license
+*
+* Font Family: Gambetta
+* Designed by: Paul Troppmar
+* URL: https://www.fontshare.com/fonts/gambetta
+* © 2026 Indian Type Foundry
+*
+* Gambetta Light 
+* Gambetta LightItalic 
+* Gambetta Regular 
+* Gambetta Italic 
+* Gambetta Medium 
+* Gambetta MediumItalic 
+* Gambetta Semibold 
+* Gambetta SemiboldItalic 
+* Gambetta Bold 
+* Gambetta BoldItalic 
+* Gambetta Variable (Variable font)
+* Gambetta VariableItalic (Variable font)
+
+*
+*/
+@font-face {
+  font-family: 'Gambetta-Regular';
+  src: url('/src/assets/fonts/Gambetta/Gambetta-Regular.woff2') format('woff2'),
+       url('/src/assets/fonts/Gambetta/Gambetta-Regular.woff') format('woff'),
+       url('/src/assets/fonts/Gambetta/Gambetta-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}

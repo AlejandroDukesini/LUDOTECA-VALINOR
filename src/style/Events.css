@@ -1,0 +1,137 @@
+/* Contenedor Principal */
+.page-wrapper {
+  background-color: transparent; /* Casi negro */
+  min-height: 90vh;
+  color: #e9d5b5;
+  padding: 20px;
+}
+
+.events-header h1 {
+  font-family: 'Cinzel', serif;
+  color: #c9a063;
+  text-align: left;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #c9a063;
+  display: inline-block;
+  padding-right: 50px;
+}
+
+.layout-eventos {
+  display: grid;
+  grid-template-columns: 1fr 400px; /* Calendario grande, sidebar fijo */
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* --- ESTILOS DEL CALENDARIO (FORZADOS) --- */
+.glass-container {
+  background: rgba(26, 26, 26, 0.8);
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.react-calendar {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: 'Cinzel', serif !important;
+}
+
+.react-calendar__tile {
+  color: #fff !important;
+  height: 80px !important;
+  border: 0.5px solid #222 !important;
+}
+
+.react-calendar__tile--now {
+  background: #c9a06344 !important; /* Resaltar hoy */
+}
+
+.react-calendar__tile--active {
+  background: #c9a063 !important; /* Día seleccionado */
+  color: black !important;
+}
+
+.react-calendar__navigation button {
+  color: #c9a063 !important;
+  font-size: 1.2rem !important;
+}
+
+.dot-evento {
+  height: 8px;
+  width: 8px;
+  background-color: #c9a063;
+  border-radius: 50%;
+  margin: 5px auto 0;
+  box-shadow: 0 0 8px #c9a063;
+}
+
+/* --- SIDEBAR Y CARDS --- */
+.col-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-title {
+  font-family: 'Cinzel', serif;
+  color: #c9a063;
+  font-size: 1.5rem;
+}
+
+.card-evento {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.card-evento:hover {
+  border-color: #c9a063;
+  transform: scale(1.02);
+}
+
+.card-img {
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-body h3 { margin: 0; font-size: 1.1rem; }
+
+.badge-fecha {
+  display: block;
+  color: #c9a063;
+  font-size: 0.8rem;
+  margin: 5px 0;
+}
+
+.btn-valinor {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #c9a063;
+  color: #c9a063;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  transition: 0.3s;
+}
+
+.btn-valinor:hover {
+  background: #c9a063;
+  color: #000;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .layout-eventos { grid-template-columns: 1fr; }
+  .col-sidebar { order: 2; }
+}

@@ -1,0 +1,41 @@
+FONT
+
+nav
+Sentient-ExtralightItalic
+
+h1
+Zodiak-Italic
+
+h2
+Stardom-regular
+
+Cuerpo (p)
+Gambetta-regular
+
+--------| Colores página de referencia |-------- 
+DORADO, UTILIZADO EN BORDES y en hover
+#C5A059 (dorado)
+
+Fondo
+#dedede (blanco)
+#1C1917 (Gris muy oscuro)
+
+--------| Colores creados |-------- 
+"Dorado", utilizado en bordes y hover
+#CC9E61
+
+Café oscuro
+#541F14
+
+- Color utilizado en el botón
+#6d5d50  tono oscuro
+- Gris, lo utilizaré Bordes de cartas
+#938172  tono normal
+- Color utilizado en el form
+#b29b88  tono más claro
+
+Gris azulado, lo utilizaré en fondo de color en el footer
+#626266
+
+Fondo
+#020304

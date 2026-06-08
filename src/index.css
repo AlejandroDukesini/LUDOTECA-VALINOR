@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: rgba(0, 0, 0, 0.95);
+  --color-nav: #0d0d0d;
+  --color-cards: #b29b88;
+  --color-highlight: #F9C350;
+  --color-text-normal: #7F2F12;
+  --color-text-highlight: #C5A059;
+  --color-text-muted: #938172;
+}
+
+html{
+  padding:0;
+  margin:0;
+}
+body{
+  background-image: url("./assets/img/medievalpage.png");
+  color:white;
+  background-size: 100%;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+body main {
+  background-color: rgba(0, 0, 0, 0.95);
+  color:white;
+}
+footer {
+  background-color: rgba(15, 15, 15, 0.75);
+  /* color:white; */
+}

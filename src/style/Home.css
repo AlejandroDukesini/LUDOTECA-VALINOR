@@ -1,0 +1,140 @@
+/*AJUSTES PRINCIPALES*/
+/* Ajustes generales para que las listas no tengan puntos */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+/* Asegurar que los links dentro de las tarjetas ocupen todo el espacio */
+.cards-father a, .promo-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/*HEROSECTION CSS*/
+.titulohero{
+    font-family: 'Zodiak-Italic', serif;
+    font-weight: 700;  
+    font-size: 2rem;
+  }
+.subtitulohero{
+  font-family: 'Stardom-regular', serif;
+  font-size: 0.9rem;
+  color:#626266;
+}
+@media screen and (min-width: 768px){
+  .titulohero{
+    font-size: 3rem;
+  }
+  .subtitulohero{
+    font-size: 1rem;
+  }
+}
+/*SECTIONS*/
+/* Contenedor de las categorías (4 bloques) */
+.cards-father {
+  border-radius: 0.5rem;
+  background-color: #1C1917;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  width: 100%; /* IMPORTANTE: Ahora el ancho lo da el Grid */
+}
+.cards-father:hover {
+  border: 1px solid #CC9E61;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.card-child{
+  width: 100%;             /* w-full */
+  height: 100%;            /* h-full */
+  display: flex;           /* flex */
+  flex-direction: column;  /* flex-col */
+  align-items: center;     /* items-center */
+  justify-content: center; /* justify-center */
+  padding: 1rem;         /* p-6 (24px) */
+  box-sizing: border-box;  /* Para que el padding no afecte al tamaño total */
+}
+.cards-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.category-text-major {
+  color: #CC9E61;
+  font-weight: 700;  
+  font-size: 0.75rem;      /* text-xs (12px) */
+  line-height: 1rem;       /* Interlineado estándar para text-xs */
+  text-transform: uppercase; /* uppercase */
+  letter-spacing: -0.05em;  /* tracking-tighter */
+}
+.category-text-menor {
+  text-align: center;    /* text-center */
+  line-height: 1.25;     /* leading-tight */
+}
+.buttonofertas{
+  border: 1px rgb(223, 223, 223) solid;
+  border-radius: 5px;
+  transition-duration: 150ms;
+}
+.buttonofertas:hover{
+  color:black;
+  background-color: #b29b88;
+  transition-duration: 150ms;
+}
+.promo-card{
+  /* 1. Mantenemos la proporción exacta 4:5 */
+  aspect-ratio: 16 / 9;
+
+  /* 2. Decidimos cómo se adapta la imagen (responsive) */
+  width: 100%;       /* Ocupará el 100% del contenedor donde la metas */
+  max-width: 500px;  /* (Opcional) Un límite máximo para que no se vea gigante en PC */
+  
+  /* 3. Evitamos que se estire o se deforme */
+  object-fit: cover; 
+  
+  /* 4. Opcional: Centrar el encuadre */
+  object-position: center;
+}
+.promo-card-uno{
+  background-image: url(/public/company/ejemplo16x9.png);
+}
+.promo-card-dos{
+  background-image: url(/public/company/ejemplo16x9.png);
+}
+.novedadesbutton:hover{
+  box-shadow: 0 0 15px 5px #CC9E61;
+}
+.buttonunirse{
+  transition-duration: 150ms;
+  cursor:pointer;
+  background-color:#6d5d50;
+  color:white;
+}
+.buttonunirse:hover{
+  box-shadow: 0 0 15px 5px black;
+  background-color:#b29b88;
+  transition-duration: 200ms;
+  color:black;
+}
+
+.producto-imagen{
+  /* 1. Mantenemos la proporción exacta 4:5 */
+  aspect-ratio: 4 / 5;
+
+  /* 2. Decidimos cómo se adapta la imagen (responsive) */
+  width: 100%;       /* Ocupará el 100% del contenedor donde la metas */
+  max-width: 500px;  /* (Opcional) Un límite máximo para que no se vea gigante en PC */
+  
+  /* 3. Evitamos que se estire o se deforme */
+  object-fit: cover; 
+  
+  /* 4. Opcional: Centrar el encuadre */
+  object-position: center;
+}
+
+aside.events-sidebar{
+  background-color: #1c1917;
+  border-radius: 10px;
+  height: 100%;   
+}

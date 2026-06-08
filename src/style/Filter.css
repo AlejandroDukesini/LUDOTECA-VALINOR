@@ -1,0 +1,242 @@
+/* ===== HACEMOS EL BORDER DETERMINADO PARA QUE NO SE DESCONFIGURE ===== */
+* {
+  box-sizing: border-box;
+}
+
+/* ===== CONTENEDOR PADRE ===== */
+.filter-bar {
+  /*Diseño cuadrícula*/
+  /* display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 16px; */
+
+  /*Estilos del contenedor*/
+  padding: 20px;
+  margin: 20px 0;
+  background: linear-gradient(180deg, #2b2116 0%, #1a130d 100%);
+
+  /*Estilos del border*/ 
+  border: 2px solid #7a5a2d;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 2px rgba(201, 157, 79, 0.15),
+    0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* CONTENEDOR RESPONSIVO (CUADRICULA) */
+@media (max-width: 992px) {
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== FORMULARIO ESTILOS ===== */
+
+/* ===== LABELS ===== */
+.dropdown-label {
+  /*Titulos estilos*/
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #d7b46a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== INPUT DE BUSCAR POR NOMBRE ===== */
+.filter-input {
+  width: 100%;
+  display:flex;
+  align-items: center;
+  padding: 12px 10px;
+  background: linear-gradient(180deg, #23180f 0%, #16100b 100%);
+  border: 1px solid #8a6838;
+  border-radius: 8px;
+  color: #f2e4bf;
+  font-size: 14px;
+  outline: none;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.03),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+/*UX del input search*/
+.filter-input::placeholder {
+  color: #8e7a57;
+  font-style: italic;
+}
+.filter-input:focus {
+  border-color: #d7b46a;
+  box-shadow:
+    0 0 0 2px rgba(215, 180, 106, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.03),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== ESTILOS DE LAS LISTAS (DROPDOWN) ===== */
+.dropdown {
+  position: relative;
+  width: 100%;
+}
+
+/* CONTENEDOR PADRE TIPO DE CARTA Y RAREZA */
+.dropdown-trigger {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, #23180f 0%, #16100b 100%);
+  border: 1px solid #8a6838;
+  border-radius: 8px;
+
+  color: #f2e4bf;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.03),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+/*ESTILOS UX de TIPO DE CARTA Y RAREZA*/
+.dropdown-trigger:hover {
+  border-color: #b98a46;
+}
+.dropdown-trigger:focus {
+  border-color: #d7b46a;
+  box-shadow:
+    0 0 0 2px rgba(215, 180, 106, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.03),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/*CONTENEDOR HIJO*/
+/*ESTILOS DE LA LETRA*/
+.dropdown-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  color: #f2e4bf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*ANIMACIÓN y ESTILOS DE LA FLECHA*/
+.dropdown-arrow {
+  color: #cfa35a;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+/*ESTILOS DEL MENÚ DEL DESPLIEGE DE TIPO DE CARTA Y RAREZA*/
+/* Menú desplegable */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: linear-gradient(180deg, #24180f 0%, #140e09 100%);
+  border: 1px solid #8a6838;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(201, 157, 79, 0.08);
+}
+
+/* ESTILOS DE LAS OPCIONES DEL MENÚ*/
+.dropdown-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  color: #f3e6c6;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  border-bottom: 1px solid rgba(138, 104, 56, 0.25);
+}
+/*ESTILOS UX DE LAS OPCIONES*/
+.dropdown-item:hover {
+  background: rgba(207, 163, 90, 0.12);
+  color: #fff2cf;
+}
+
+/* ===== ESTILOS DE LOS ICONOS DE LAS OPCIONES DE RAREZA ===== */
+.rareza-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ===== FILTRO DE COLORES PARTE SUPERIOR CONTENEDOR PADRE ===== */
+.color-box {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #23180f 0%, #16100b 100%);
+  border: 1px solid #8a6838;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.03),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* ESTILOS DE LOS BOTONES*/
+.color-gem {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+/*UX DE LOS COLORES DE CARTA*/
+.color-gem:hover {
+  transform: scale(1.08);
+}
+
+/*ESTILOS IMAGANES (ICONOS)*/
+.color-gem img {
+  /*QUE SE ADAPTEN AL TAMAÑO DEL CONTENEDOR*/
+  width: 100%;
+  height: 100%;
+}
+/* ESTADO ACTIVO DE LAS IMAGENES */
+.color-gem.active { /*ACTIVE SE MANTIENE SIN NECESIDAD DE EL MOUSE ENCIMA (HOVER)*/
+  border-color: #d7b46a;
+  box-shadow:
+  /*SIMULAR UN GRADIENT CIRCULAR*/
+    0 0 0 2px rgba(215, 180, 106, 0.18),
+    0 0 10px rgba(215, 115, 106, 0.25);
+}

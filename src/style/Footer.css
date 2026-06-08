@@ -1,0 +1,17 @@
+footer{
+    font-family: 'Sentient-ExtralightItalic', serif;
+    color:#CC9E61;
+    font-size: 0.7rem;
+}
+@media screen and (min-width: 768px) {
+    footer{
+        font-size: 0.9rem;
+    }
+}
+.linkeos a{
+    color:#938172;
+}
+.linkeos a:hover {
+    transition-duration: 150ms;
+    color:#C5A059;
+}
