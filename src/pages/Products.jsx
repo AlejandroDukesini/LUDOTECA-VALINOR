@@ -23,8 +23,6 @@ export default function Products() {
     category: filters.tipo === "" || filters.tipo === "Seleccionar tipo"
                 ? undefined
                 : filters.tipo,
-    page: 0,
-    size: 50,
   });
 
   return (

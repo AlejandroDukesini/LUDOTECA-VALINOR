@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { getProducts, createProduct, updateProduct, deleteProduct } from "../api/productApi";
+import { getProducts, createProduct, updateProduct, deleteProduct } from "../services/productService";
 
 const emptyForm = {
   name: "",
@@ -38,8 +38,7 @@ export default function AdminPanel() {
   const fetchProducts = async () => {
     setLoading(true);
     try {
-      const { data } = await getProducts({ page: 0, size: 100, name: search || undefined });
-      setProducts(data.content ?? data);
+      setProducts(await getProducts({ name: search || undefined }));
     } catch {
       setError("Error al cargar productos.");
     } finally {

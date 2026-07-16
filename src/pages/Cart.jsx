@@ -1,25 +1,30 @@
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
-import { createSale } from "../api/salesApi";
+import { createSale } from "../services/salesService";
 import { useNavigate } from "react-router-dom";
 
 export default function Cart() {
   const { items, removeItem, updateQuantity, clearCart, total } = useCart();
-  const { isAuth } = useAuth();
+  const { isAuth, userId } = useAuth();
   const navigate = useNavigate();
 
   const handleCheckout = async () => {
     if (!isAuth) return navigate("/login");
 
-    const payload = {
-      items: items.map((i) => ({ productId: i.id, quantity: i.quantity })),
-    };
-
     try {
-      await createSale(payload);
+      await createSale({
+        userId,
+        items: items.map((i) => ({
+          productId: i.id,
+          name: i.name,
+          quantity: i.quantity,
+          price: i.price,
+        })),
+        total,
+      });
       clearCart();
       alert("¡Compra realizada!");
-      navigate("/");
+      navigate("/profile");
     } catch (err) {
       console.error(err);
       alert("Error al procesar la compra");

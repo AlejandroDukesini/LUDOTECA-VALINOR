@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { register } from "../api/authApi";
+import { useAuth } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
 
 export default function Register() {
   const navigate = useNavigate();
+  const { register } = useAuth();
   const [form, setForm] = useState({
     username: "",
     email: "",
@@ -23,7 +24,7 @@ export default function Register() {
     try {
       await register(form);
       navigate("/login");
-    } catch (err) {
+    } catch {
       setError("Error al registrarse. El correo o usuario ya existe.");
     } finally {
       setLoading(false);

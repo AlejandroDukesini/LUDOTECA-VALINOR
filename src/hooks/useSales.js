@@ -1,24 +1,35 @@
 import { useEffect, useState } from "react";
-import { getSales, createSale, updateStatus } from "../api/salesApi";
+import { getSales, updateStatus } from "../services/salesService";
 
-export function useSales(params = {}) {
+export function useSales({ userId, status } = {}) {
   const [sales, setSales]     = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState(null);
 
   useEffect(() => {
-    setLoading(true);
-    getSales(params)
-      .then(({ data }) => setSales(data.content ?? data))
-      .catch((err) => setError(err))
-      .finally(() => setLoading(false));
-  }, [params.userId, params.status]);
+    let active = true;
+
+    const load = async () => {
+      setLoading(true);
+      try {
+        const data = await getSales({ userId, status });
+        if (active) setSales(data);
+      } catch (err) {
+        if (active) setError(err);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    load();
+    return () => { active = false; };
+  }, [userId, status]);
 
   // Cambia el estado de una orden: PENDING → PAID → SHIPPED
-  const changeStatus = async (saleId, status) => {
-    await updateStatus(saleId, status);
+  const changeStatus = async (saleId, newStatus) => {
+    await updateStatus(saleId, newStatus);
     setSales((prev) =>
-      prev.map((s) => (s.id === saleId ? { ...s, status } : s))
+      prev.map((s) => (s.id === saleId ? { ...s, status: newStatus } : s))
     );
   };
 

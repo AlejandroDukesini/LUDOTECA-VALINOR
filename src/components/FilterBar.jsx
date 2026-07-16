@@ -1,4 +1,4 @@
-import FilterDropdown from "./FilterDropdown";
+import FilterDropdown from "./FilterDropDown";
 import ColorFilter from "./ColorFilter";
 import "../style/Filter.css";
 

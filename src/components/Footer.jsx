@@ -21,7 +21,7 @@ function Footer(){
                     </div>
                 </li>
                 <li>
-                    <hr class="w-px h-full bg-[#cc9e6192] border-none" />
+                    <hr className="w-px h-full bg-[#cc9e6192] border-none" />
                 </li>
                 {/*INFORMACIÓN*/}
                 <li className='md:flex md:justify-around'>

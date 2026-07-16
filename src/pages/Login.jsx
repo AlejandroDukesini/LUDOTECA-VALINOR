@@ -19,7 +19,7 @@ export default function Login() {
     try {
       await login(form);
       navigate("/Productos");
-    } catch (err) {
+    } catch {
       setError("Correo o contraseña incorrectos.");
     } finally {
       setLoading(false);
@@ -36,6 +36,12 @@ export default function Login() {
         {error && (
           <p className="text-red-400 text-sm mb-4 text-center">{error}</p>
         )}
+
+        <p className="text-gray-500 text-xs text-center mb-4 leading-relaxed">
+          Demo sin servidor · admin@valinor.com / admin123
+          <br />
+          cliente@valinor.com / cliente123
+        </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <input

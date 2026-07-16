@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { getUser, patchUser } from "../api/usersApi";
-import { getSales } from "../api/salesApi";
+import { getUser, patchUser } from "../services/userService";
+import { getSales } from "../services/salesService";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
@@ -26,10 +26,10 @@ export default function UserProfile() {
       getUser(userId),
       getSales({ userId }),
     ])
-      .then(([{ data: userData }, { data: salesData }]) => {
+      .then(([userData, salesData]) => {
         setProfile(userData);
         setForm({ username: userData.username || "", address: userData.address || "" });
-        setSales(salesData.content ?? salesData);
+        setSales(salesData);
       })
       .catch(() => setError("Error al cargar el perfil."))
       .finally(() => setLoading(false));
@@ -39,8 +39,7 @@ export default function UserProfile() {
     setSaving(true);
     setError(null);
     try {
-      const { data } = await patchUser(userId, form);
-      setProfile(data);
+      setProfile(await patchUser(userId, form));
       setEditing(false);
       setSuccess("Perfil actualizado.");
       setTimeout(() => setSuccess(null), 3000);

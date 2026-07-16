@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { HelmetProvider } from 'react-helmet-async';
 import './App.css'
 import MainLayout from "./layout/MainLayout"
 import Home from "./pages/Home"
@@ -16,25 +15,23 @@ import AdminPanel from "./pages/AdminPanel";
 
 function App() {
   return (
-    <HelmetProvider>
-      <CartProvider> 
-        <BrowserRouter>
-          <MainLayout>
-            <Routes>
-              <Route path="/" element={<Home />}/>
-              <Route path="/Eventos" element={<Events />}/>
-              <Route path="/Productos" element={<Products />}/>
-              <Route path="/login"      element={<Login />} />
-              <Route path="/admin" element={<AdminPanel />} />
-              <Route path="/register"   element={<Register />} />
-              <Route path="/Cart" element={<Cart />}/>
-              <Route path="/Productos/:id" element={<ProductDetail />} />
-              <Route path="/profile" element={<Profile />}/>
-            </Routes >
-          </MainLayout>
-        </BrowserRouter>
-      </CartProvider>
-    </HelmetProvider>
+    <CartProvider>
+      <BrowserRouter>
+        <MainLayout>
+          <Routes>
+            <Route path="/" element={<Home />}/>
+            <Route path="/Eventos" element={<Events />}/>
+            <Route path="/Productos" element={<Products />}/>
+            <Route path="/login"      element={<Login />} />
+            <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/register"   element={<Register />} />
+            <Route path="/Cart" element={<Cart />}/>
+            <Route path="/Productos/:id" element={<ProductDetail />} />
+            <Route path="/profile" element={<Profile />}/>
+          </Routes >
+        </MainLayout>
+      </BrowserRouter>
+    </CartProvider>
   )
 }
 

@@ -3,16 +3,17 @@ import { useCart } from "../context/CartContext";
 import "../style/ProductCard.css";
 
 export default function ProductCard({ product }) {
-  if (!product) return null;
-  const { name, description, price, stock, category, image_url, id } = product;
   const navigate = useNavigate();
   const { addItem } = useCart();
+
+  if (!product) return null;
+  const { name, description, price, stock, category, imageUrl, id } = product;
 
   return (
     <article className="product-card">
       <div className="product-card__image-wrapper">
         <img
-          src={image_url || "https://via.placeholder.com/300x220?text=Sin+imagen"}
+          src={imageUrl || "https://placehold.co/300x220/2b2116/f3e6c6?text=Sin+imagen"}
           alt={name}
           className="product-card__image"
         />

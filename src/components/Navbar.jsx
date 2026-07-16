@@ -1,10 +1,10 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import valinorlogo from '/company/logotipocolor.png';
+import { useAuth } from "../context/AuthContext";
 import CartIcon from "./icons/CartIcon";
 import UserIcon from "./icons/UserIcon";
 import HomeIcon from "./icons/HomeIcon";
 import ItemIcon from "./icons/ItemIcon";
-import { useAuth } from '../context/AuthContext';
 import '../assets/fonts/Font.css';
 import '../style/Navbar.css';
 
@@ -18,10 +18,11 @@ function Navbar() {
     { label: 'Eventos', path: '/Eventos' },
   ];
 
-  const handleLogout = async () => {
-    await logout();
-    navigate("/login");
+  const handleLogout = () => {
+    logout();
+    navigate('/');
   };
+
 
   return (
     <nav className='bg-transparent flex justify-between items-center w-full px-6 py-4'>

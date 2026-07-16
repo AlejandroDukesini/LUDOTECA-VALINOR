@@ -6,7 +6,7 @@ export const mockProducts = [
     price: 120000,
     status: "Disponible",
     stock: 12,
-    image: "https://via.placeholder.com/300x220?text=Catan",
+    imageUrl: "https://placehold.co/300x220/2b2116/f3e6c6?text=Catan",
     description: "Juego de estrategia y comercio para toda la familia."
   },
   {
@@ -16,7 +16,7 @@ export const mockProducts = [
     price: 35000,
     status: "Disponible",
     stock: 30,
-    image: "https://via.placeholder.com/300x220?text=Uno",
+    imageUrl: "https://placehold.co/300x220/2b2116/f3e6c6?text=Uno",
     description: "Juego de cartas clásico, rápido y divertido."
   },
   {
@@ -26,7 +26,7 @@ export const mockProducts = [
     price: 89000,
     status: "Agotado",
     stock: 0,
-    image: "https://via.placeholder.com/300x220?text=Ajedrez",
+    imageUrl: "https://placehold.co/300x220/2b2116/f3e6c6?text=Ajedrez",
     description: "Tablero premium con piezas detalladas."
   },
   {
@@ -36,7 +36,7 @@ export const mockProducts = [
     price: 54000,
     status: "Disponible",
     stock: 8,
-    image: "https://via.placeholder.com/300x220?text=Jenga",
+    imageUrl: "https://placehold.co/300x220/2b2116/f3e6c6?text=Jenga",
     description: "Torre de bloques para jugar en familia."
   },
   {
@@ -46,7 +46,7 @@ export const mockProducts = [
     price: 99000,
     status: "Disponible",
     stock: 5,
-    image: "https://via.placeholder.com/300x220?text=Monopoly",
+    imageUrl: "https://placehold.co/300x220/2b2116/f3e6c6?text=Monopoly",
     description: "Juego clásico de compra, venta y estrategia."
   },
   {
@@ -56,7 +56,7 @@ export const mockProducts = [
     price: 115000,
     status: "Agotado",
     stock: 0,
-    image: "https://via.placeholder.com/300x220?text=Dixit",
+    imageUrl: "https://placehold.co/300x220/2b2116/f3e6c6?text=Dixit",
     description: "Juego narrativo con cartas ilustradas."
   }
 ];

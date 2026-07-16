@@ -1,11 +1,11 @@
-import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 
+// Sólo el ícono: quien lo usa decide si va dentro de un enlace.
 export default function CartIcon() {
   const { count } = useCart();
 
   return (
-    <Link to="/Cart" className="relative inline-flex items-center">
+    <span className="relative inline-flex items-center">
       {/* Ícono SVG de carrito — sin dependencias externas */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -36,6 +36,6 @@ export default function CartIcon() {
           {count > 99 ? "99+" : count}
         </span>
       )}
-    </Link>
+    </span>
   );
 }
