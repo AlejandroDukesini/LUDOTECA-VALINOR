@@ -1,0 +1,8 @@
+# Valinor Ludoteca Cartago
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /Cart
+Disallow: /profile
+
+Sitemap: https://ludovalinor.netlify.app/sitemap.xml

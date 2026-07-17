@@ -40,9 +40,10 @@ const Events = () => {
 
   return (
     <div className="page-wrapper">
-      <SEO 
-        title="Eventos | La Bóveda de Valinor" 
-        description="Calendario de torneos y noches de rol en Cartago." 
+      <SEO
+        title="Eventos | La Bóveda de Valinor"
+        description="Calendario de torneos y noches de rol en Cartago."
+        path="/Eventos"
       />
 
       <header className="events-header pt-50px md:pt-14.25">

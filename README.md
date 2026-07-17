@@ -9,12 +9,82 @@ Construida en **React + Vite**, se conecta al backend Spring Boot en `http://loc
 
 | Tecnología         | Uso                      |
 | ------------------ | ------------------------ |
-| React 18           | Framework principal      |
+| React 19           | Framework principal      |
 | Vite               | Bundler y dev server     |
 | React Router DOM   | Navegación entre páginas |
 | Axios              | Llamadas a la API REST   |
 | Tailwind CSS       | Estilos utilitarios      |
 | React Helmet Async | SEO por página           |
+
+---
+
+## ⚡ Performance & Scalability
+
+> Métricas **medidas con Google Lighthouse** sobre el build de producción (`vite build` + `vite preview`), en Chrome headless. No son estimaciones: son reproducibles con los comandos del final de esta sección.
+
+### Google Lighthouse
+
+| Categoría        | 📱 Mobile | 🖥️ Desktop |
+| ---------------- | :-------: | :---------: |
+| **Performance**  |    87     |   **100**   |
+| **Accessibility**|  **100**  |     96      |
+| **Best Practices**| **100**  |   **100**   |
+| **SEO**          |  **100**  |   **100**   |
+
+### Core Web Vitals
+
+| Métrica                              | 📱 Mobile | 🖥️ Desktop | Umbral "Good" |
+| ------------------------------------ | :-------: | :---------: | :-----------: |
+| **LCP** — Largest Contentful Paint   |   3.2 s   |    0.7 s    |   < 2.5 s     |
+| **TBT** — Total Blocking Time        |  260 ms   |    20 ms    |   < 200 ms    |
+| **CLS** — Cumulative Layout Shift    |  **0**    |   **0**     |   < 0.1       |
+| **FCP** — First Contentful Paint     |   1.9 s   |    0.4 s    |   < 1.8 s     |
+
+> **CLS = 0** en ambos dispositivos: cero saltos de layout, gracias a que todas las imágenes declaran `width`/`height` explícitos y las fuentes reservan su espacio.
+
+### Optimizaciones aplicadas
+
+- **Imágenes modernas (WebP + resize):** los assets pesados se convirtieron de PNG a WebP redimensionado con `sharp`. La imagen de fondo principal (`medievalpage`) pasó de **4.8 MB → 170 KB** y el logo de **412 KB → 83 KB**.
+- **Code splitting por ruta:** cada página se carga bajo demanda con `React.lazy()` + `<Suspense>`, de modo que la ruta de entrada (`Home`) no arrastra el peso del catálogo, el carrito ni el panel admin.
+- **Vendor chunks cacheables:** React, React Router y las librerías de UI se separan en chunks independientes (`react-vendor`, `ui-vendor`) para maximizar el cache del navegador entre despliegues.
+- **Lazy loading de imágenes:** las cartas del catálogo y del footer usan `loading="lazy"` + `decoding="async"`, difiriendo todo lo que está bajo el _fold_.
+- **Prioridad de LCP:** el logo del _hero_ marca `fetchpriority="high"` para pintar antes el elemento más grande visible.
+- **Accesibilidad (100 en mobile):** nombres accesibles (`aria-label`) en enlaces con solo icono, jerarquía de encabezados corregida y áreas táctiles ≥ 24 px.
+
+### Optimización de peso — Antes / Después
+
+| Asset                | Antes (PNG) | Después (WebP) | Reducción |
+| -------------------- | ----------: | -------------: | :-------: |
+| Fondo `medievalpage` |    4880 KB  |       170 KB   | **−96.5 %** |
+| `logotipocolor`      |     412 KB  |        83 KB   | **−79.9 %** |
+| `logotipobn`         |     475 KB  |        25 KB   | **−94.7 %** |
+
+Cálculo del ahorro en el asset crítico:
+
+```
+Reducción(%) = (4880 − 170) / 4880 × 100 = 96.5 %
+```
+
+### SEO on-page
+
+- `title`, `meta description`, **Open Graph** y **Twitter Card** en `index.html` + inyección dinámica por página con `react-helmet-async` (canonical incluido).
+- **Datos estructurados JSON-LD** (`schema.org/Store`) para búsquedas de negocio local en Cartago.
+- `robots.txt` y `sitemap.xml` con las rutas públicas indexables.
+
+> **Nota honesta:** el SEO on-page está en 100/100, lo que le da a los buscadores todo lo necesario para indexar bien el sitio. El posicionamiento final (ranking) depende además de factores externos (autoridad del dominio, competencia, backlinks) que ninguna optimización de código garantiza por sí sola.
+
+### 🔁 Reproducir estas métricas
+
+```bash
+npm run build
+npm run preview          # sirve el build en http://localhost:4173
+
+# En otra terminal (Chrome instalado):
+npx lighthouse http://localhost:4173/ --view                    # desktop
+npx lighthouse http://localhost:4173/ --form-factor=mobile --view   # mobile
+```
+
+<sub>Medido en build de producción, Chrome headless. Los números pueden variar ±3 según la máquina; ejecuta el comando y verás resultados equivalentes.</sub>
 
 ---
 

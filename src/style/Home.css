@@ -97,10 +97,10 @@ ul {
   object-position: center;
 }
 .promo-card-uno{
-  background-image: url(/public/company/ejemplo16x9.png);
+  background-image: url(/company/ejemplo16x9.png);
 }
 .promo-card-dos{
-  background-image: url(/public/company/ejemplo16x9.png);
+  background-image: url(/company/ejemplo16x9.png);
 }
 .novedadesbutton:hover{
   box-shadow: 0 0 15px 5px #CC9E61;

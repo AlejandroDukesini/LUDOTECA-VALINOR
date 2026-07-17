@@ -10,6 +10,10 @@ footer{
 }
 .linkeos a{
     color:#938172;
+    /* Áreas táctiles accesibles (mínimo 24px) para móvil */
+    display: inline-block;
+    padding: 6px 2px;
+    min-height: 24px;
 }
 .linkeos a:hover {
     transition-duration: 150ms;

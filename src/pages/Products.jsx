@@ -30,6 +30,7 @@ export default function Products() {
       <SEO
         title="Mesa de Juegos | Valinor"
         description="Catálogo de productos de Valinor Ludoteca en Cartago."
+        path="/Productos"
       />
       <main className="products-page p-2 md:p-10 bg-[#0b0b0b] min-h-screen">
         <div className="products-page__container">

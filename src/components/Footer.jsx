@@ -10,7 +10,7 @@ function Footer(){
                 <li className='max-w-[50%] px-3'>
                     <div className='flex justify-between items-center'>
                         <div className='flex items-center justify-center max-w-15 md:max-w-20 py-2'> 
-                            <img src="/company/logotipocolor.png" alt="Logotipo de Valinor Ludoteca en Cartago" />
+                            <img src="/company/logotipocolor.webp" alt="Logotipo de Valinor Ludoteca en Cartago" width={80} height={80} loading="lazy" decoding="async" />
                         </div>
                         <div>
                             <p>VALINOR LUDOTECA | CARTAGO</p>

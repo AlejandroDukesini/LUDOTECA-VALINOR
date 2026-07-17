@@ -15,6 +15,10 @@ export default function ProductCard({ product }) {
         <img
           src={imageUrl || "https://placehold.co/300x220/2b2116/f3e6c6?text=Sin+imagen"}
           alt={name}
+          width={300}
+          height={220}
+          loading="lazy"
+          decoding="async"
           className="product-card__image"
         />
       </div>

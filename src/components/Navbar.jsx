@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import valinorlogo from '/company/logotipocolor.png';
+import valinorlogo from '/company/logotipocolor.webp';
 import { useAuth } from "../context/AuthContext";
 import CartIcon from "./icons/CartIcon";
 import UserIcon from "./icons/UserIcon";
@@ -60,9 +60,12 @@ function Navbar() {
       {/* SECCIÓN CENTRAL: LOGO */}
       <div className='section-logo flex justify-center shrink-0 mx-4'>
         <Link to="/">
-          <img 
-            src={valinorlogo} 
-            alt="Logotipo de Valinor Ludoteca en Cartago" 
+          <img
+            src={valinorlogo}
+            alt="Logotipo de Valinor Ludoteca en Cartago"
+            width={140}
+            height={140}
+            fetchpriority="high"
             className="object-contain cursor-pointer drop-shadow-md hover:scale-105 transition-transform"
           />
         </Link>
@@ -84,7 +87,7 @@ function Navbar() {
                 </button>
               </div>
             ) : (
-              <Link to="/login" className="hover:text-amber-500 transition font-medium">
+              <Link to="/login" aria-label="Iniciar sesión" className="hover:text-amber-500 transition font-medium">
                 <p className='hidden sm:block'>Iniciar Sesión</p>
                 <UserIcon />
               </Link>
@@ -92,7 +95,7 @@ function Navbar() {
           </li>
           {/* CARRITO */}
           <li className='flex items-center'>
-            <Link to="/Cart" className="flex items-center gap-2 hover:text-amber-500 transition font-medium">
+            <Link to="/Cart" aria-label="Carrito de compras" className="flex items-center gap-2 hover:text-amber-500 transition font-medium">
               <p className='hidden sm:block'>Carrito</p>
               <CartIcon />
             </Link>

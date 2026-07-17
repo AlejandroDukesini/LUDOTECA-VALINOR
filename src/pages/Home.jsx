@@ -40,7 +40,7 @@ function Home() {
                         <li className='cards-father'>
                             <Link to="" className="card-child">
                                 <div className='cards-category'>
-                                    <h4 className="category-text-major">Colección</h4>
+                                    <p className="category-text-major">Colección</p>
                                     <h3 className="category-text-menor">MITOS DEL GUR</h3>
                                 </div>
                             </Link>
@@ -48,7 +48,7 @@ function Home() {
                         <li className='cards-father'>
                             <Link to="" className="card-child">
                                 <div className='cards-category'>
-                                    <h4 className="category-text-major">Accesorios</h4>
+                                    <p className="category-text-major">Accesorios</p>
                                     <h3 className="category-text-menor">DADOS RÚNICOS</h3>
                                 </div>
                             </Link>
@@ -56,7 +56,7 @@ function Home() {
                         <li className='cards-father'>
                             <Link to="" className="card-child">
                                 <div className='cards-category'>
-                                    <h4 className="category-text-major">Novedad</h4>
+                                    <p className="category-text-major">Novedad</p>
                                     <h3 className="category-text-menor">EXPANSION CAOS</h3>
                                 </div>
                             </Link>
@@ -64,7 +64,7 @@ function Home() {
                         <li className='cards-father'>
                             <Link to="" className="card-child">
                                 <div className='cards-category'>
-                                    <h4 className="category-text-major">Premium</h4>
+                                    <p className="category-text-major">Premium</p>
                                     <h3 className="category-text-menor">Tapetes de cuero</h3>
                                 </div>
                             </Link>
@@ -151,7 +151,7 @@ function Home() {
                             <ul className='grid grid-cols-3'>
                                 <li className='w-[80%] border rounded-lg p-3'>
                                     <div>
-                                        <img className='producto-imagen' src="/public/company/ejemplo4x5.png" alt="Imagen del producto" />
+                                        <img className='producto-imagen' src="/company/ejemplo4x5.png" alt="Imagen del producto" width={320} height={400} loading="lazy" decoding="async" />
                                     </div>
                                     <div className='py-5'>
                                         <p>Titulo producto</p>

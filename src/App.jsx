@@ -1,34 +1,40 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css'
 import MainLayout from "./layout/MainLayout"
+import { CartProvider } from "./context/CartContext";
+
+// Home se carga de inmediato (es la ruta de entrada / LCP).
 import Home from "./pages/Home"
-import Events from "./pages/Events"
-import Login    from "./pages/Login";
-import Register from "./pages/Register";
-import Products from "./pages/Products"
-import Cart from "./pages/Cart"
-import Profile from "./pages/UserProfile"
-// 1. Importa el Provider
-import { CartProvider } from "./context/CartContext"; 
-import ProductDetail from "./pages/ProductDetail";
-import AdminPanel from "./pages/AdminPanel";
+
+// El resto de páginas se cargan bajo demanda (code splitting por ruta).
+const Events        = lazy(() => import("./pages/Events"));
+const Products      = lazy(() => import("./pages/Products"));
+const Login         = lazy(() => import("./pages/Login"));
+const Register      = lazy(() => import("./pages/Register"));
+const Cart          = lazy(() => import("./pages/Cart"));
+const Profile       = lazy(() => import("./pages/UserProfile"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const AdminPanel    = lazy(() => import("./pages/AdminPanel"));
 
 function App() {
   return (
     <CartProvider>
       <BrowserRouter>
         <MainLayout>
-          <Routes>
-            <Route path="/" element={<Home />}/>
-            <Route path="/Eventos" element={<Events />}/>
-            <Route path="/Productos" element={<Products />}/>
-            <Route path="/login"      element={<Login />} />
-            <Route path="/admin" element={<AdminPanel />} />
-            <Route path="/register"   element={<Register />} />
-            <Route path="/Cart" element={<Cart />}/>
-            <Route path="/Productos/:id" element={<ProductDetail />} />
-            <Route path="/profile" element={<Profile />}/>
-          </Routes >
+          <Suspense fallback={<div className="route-fallback" aria-busy="true" />}>
+            <Routes>
+              <Route path="/" element={<Home />}/>
+              <Route path="/Eventos" element={<Events />}/>
+              <Route path="/Productos" element={<Products />}/>
+              <Route path="/login"      element={<Login />} />
+              <Route path="/admin" element={<AdminPanel />} />
+              <Route path="/register"   element={<Register />} />
+              <Route path="/Cart" element={<Cart />}/>
+              <Route path="/Productos/:id" element={<ProductDetail />} />
+              <Route path="/profile" element={<Profile />}/>
+            </Routes>
+          </Suspense>
         </MainLayout>
       </BrowserRouter>
     </CartProvider>
